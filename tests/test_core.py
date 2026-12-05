@@ -49,6 +49,10 @@ class TestSummary(unittest.TestCase):
         self.assertEqual(s["total"], 92.00)
         self.assertEqual(s["per_person"], 23.00)
 
+    def test_round_up(self):
+        s = bill_summary(23.10, 0, 1, round_up=True)
+        self.assertEqual(s["per_person"], 24.00)
+
 
 if __name__ == "__main__":
     unittest.main()
