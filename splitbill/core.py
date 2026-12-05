@@ -23,7 +23,8 @@ def apply_discount(subtotal, discount_percent):
 
 def format_money(amount):
     """Format an amount as a dollar string, e.g. 12.5 -> '$12.50'."""
-    # BUG #3: negative amounts render as '$-5.00' instead of '-$5.00'.
+    if amount < 0:
+        return f"-${abs(amount):.2f}"
     return f"${amount:.2f}"
 
 
