@@ -12,7 +12,8 @@ def calculate_tip(subtotal, tip_percent):
 
 def split_evenly(total, people):
     """Split a total evenly between a number of people. Returns the per-person amount."""
-    # BUG #2: no guard against people == 0 (raises ZeroDivisionError).
+    if people < 1:
+        raise ValueError("Number of people must be at least 1")
     return round(total / people, 2)
 
 
