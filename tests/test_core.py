@@ -22,6 +22,9 @@ class TestSplit(unittest.TestCase):
     def test_even_split(self):
         self.assertEqual(split_evenly(100, 4), 25.00)
 
+    def test_split_round_up(self):
+        self.assertEqual(split_evenly(69.30, 3, round_up=True), 24.00)
+
     def test_zero_people_raises_clear_error(self):
         # Issue #2: should raise ValueError with a clear message, not ZeroDivisionError
         with self.assertRaises(ValueError):
