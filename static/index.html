@@ -20,12 +20,14 @@
 <label>Tip (%)<input id="tip" type="number" step="1" value="15"></label>
 <label>People<input id="people" type="number" step="1" value="4"></label>
 <label>Discount (%)<input id="discount" type="number" step="1" value="0"></label>
+<label><input id="round_up" type="checkbox" style="width:auto"> Round per-person amount up to the nearest dollar</label>
 <button id="go">Calculate</button>
 <div id="out"></div>
 <script>
 document.getElementById("go").onclick = async () => {
   const p = new URLSearchParams({
-    subtotal: subtotal.value, tip: tip.value, people: people.value, discount: discount.value
+    subtotal: subtotal.value, tip: tip.value, people: people.value, discount: discount.value,
+    round_up: round_up.checked
   });
   const out = document.getElementById("out");
   const r = await fetch("/api/split?" + p);

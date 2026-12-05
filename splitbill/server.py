@@ -28,7 +28,8 @@ class Handler(BaseHTTPRequestHandler):
                 tip = float(q.get("tip", ["0"])[0])
                 people = int(q.get("people", ["1"])[0])
                 discount = float(q.get("discount", ["0"])[0])
-                result = bill_summary(subtotal, tip, people, discount)
+                round_up = q.get("round_up", ["false"])[0].lower() in ("true", "1", "yes", "on")
+                result = bill_summary(subtotal, tip, people, discount, round_up=round_up)
                 result["formatted"] = {k: format_money(v) for k, v in result.items() if isinstance(v, (int, float))}
                 self._send(200, json.dumps(result))
             except (ValueError, ZeroDivisionError) as exc:

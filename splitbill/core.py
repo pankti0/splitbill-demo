@@ -3,6 +3,8 @@
 All money is handled in dollars as floats for simplicity.
 """
 
+import math
+
 
 def calculate_tip(subtotal, tip_percent):
     """Return the tip amount for a subtotal and a tip percentage (e.g. 15 for 15%)."""
@@ -10,10 +12,11 @@ def calculate_tip(subtotal, tip_percent):
     return round(subtotal * tip_percent, 2)
 
 
-def split_evenly(total, people):
+def split_evenly(total, people, round_up=False):
     """Split a total evenly between a number of people. Returns the per-person amount."""
     # BUG #2: no guard against people == 0 (raises ZeroDivisionError).
-    return round(total / people, 2)
+    amount = round(total / people, 2)
+    return float(math.ceil(amount)) if round_up else amount
 
 
 def apply_discount(subtotal, discount_percent):
@@ -27,12 +30,12 @@ def format_money(amount):
     return f"${amount:.2f}"
 
 
-def bill_summary(subtotal, tip_percent, people, discount_percent=0):
+def bill_summary(subtotal, tip_percent, people, discount_percent=0, round_up=False):
     """Compute the full bill breakdown and return it as a dict."""
     discounted = apply_discount(subtotal, discount_percent)
     tip = calculate_tip(discounted, tip_percent)
     total = round(discounted + tip, 2)
-    per_person = split_evenly(total, people)
+    per_person = split_evenly(total, people, round_up=round_up)
     return {
         "subtotal": subtotal,
         "discounted_subtotal": discounted,
