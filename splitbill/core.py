@@ -8,8 +8,7 @@ import math
 
 def calculate_tip(subtotal, tip_percent):
     """Return the tip amount for a subtotal and a tip percentage (e.g. 15 for 15%)."""
-    # BUG #1: tip_percent is treated as a fraction, not a percentage.
-    return round(subtotal * tip_percent, 2)
+    return round(subtotal * tip_percent / 100, 2)
 
 
 def split_evenly(total, people, round_up=False):
